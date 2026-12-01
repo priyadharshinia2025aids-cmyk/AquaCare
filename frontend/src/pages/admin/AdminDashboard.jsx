@@ -1,9 +1,55 @@
 
+import { useEffect, useState } from "react";
+import API from "../../components/formSchema/api";
+
 function AdminDashboard() {
+    const [userdata, setUserdata] = useState([]);
+
+    useEffect(() => {
+        const getdata = async () => {
+            try {
+                const response = await API.get("/api/users/getusers");
+
+                if (response.data.success === true) {
+                    setUserdata(response.data.data);
+                } else {
+                    console.log(response.data.message);
+                }
+            } catch (error) {
+                console.error(error.response.data);
+            }
+        };
+
+        getdata();
+    }, []);
+
     return (
-        <div className="min-h-screen bg-cyan-50 p-8">
-            <h1 className="text-3xl font-bold text-teal-700">Admin Dashboard </h1>
-            <p className="text-gray-600 mt-2">Welcome to AquaCare Admin Portal !!</p>
+        <div>
+            <h2>Welcome to Admin Dashboard</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>S.no</th>
+                        <th>User ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Age</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {userdata.map((user, index) => (
+                        <tr key={user._id}>
+                            <td>{index + 1}</td>
+                            <td>{user._id}</td>
+                            <td>{user.name}</td>
+                            <td>{user.email}</td>
+                            <td>{user.age}</td>
+                        </tr>
+                    ))}
+                </tbody>
+            </table>
         </div>
     );
 }
