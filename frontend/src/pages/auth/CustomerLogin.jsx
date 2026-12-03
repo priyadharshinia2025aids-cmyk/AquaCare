@@ -31,7 +31,7 @@ function CustomerLogin() {
             <div className="w-full max-w-md bg-white p-8 rounded-2xl shadow-xl">
                 <h1 className="text-3xl font-bold text-center text-teal-700 mb-2">AquaCare</h1>
                 <h2 className="text-2xl font-semibold text-center text-gray-800 mb-2">Customer Login</h2>
-                <p className="text-center text-gray-500 mb-6">Login to your AquaCare Customer Account</p>
+                <p className="text-center text-gray-500 mb-6">Login to your AquaCare Customer Account.</p>
 
                 <form onSubmit={handlesubmit} className="flex flex-col gap-5">
                     <input type="text" required placeholder="Enter your username" name="username" value={logindata.username} onChange={handlechange} className="w-full p-3 border border-gray-300 rounded-lg outline-none focus:ring-2 focus:ring-teal-500" />
