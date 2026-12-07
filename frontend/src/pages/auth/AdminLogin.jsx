@@ -1,29 +1,49 @@
 import { useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
+import API from "../../components/formschema/api";
+import { jwtDecode } from "jwt-decode";
 
 function AdminLogin() {
-    const location = useLocation();
-    const registerdata = location.state;
     const navigate = useNavigate();
+    const location = useLocation();
 
-    const [logindata, setlogindata] = useState({ username: "", password: "" });
-
-    function handlesubmit(e) {
-        e.preventDefault();
-        console.log("Admin Login", logindata);
-        console.log("Register", registerdata);
-
-        if (registerdata && logindata.username === registerdata.name && logindata.password === registerdata.password) {
-            console.log("Login Success");
-            navigate("/admin-dashboard", { state: logindata });
-        } else {
-            alert("Invalid Admin Username or Password");
-        }
-    }
+    const [logindata, setLogindata] = useState({
+        email: "",
+        password: "",
+    });
 
     function handlechange(e) {
-        setlogindata({ ...logindata, [e.target.name]: e.target.value });
+        e.preventDefault();
+        setLogindata({
+            ...logindata,
+            [e.target.name]: e.target.value,
+        });
     }
+
+    const handlesubmit = async (event) => {
+        event.preventDefault();
+
+        try {
+            const response = await API.post("/api/auth/login", logindata);
+
+            if (response.data.success === true) {
+                localStorage.setItem("token", response.data.token);
+
+                const decode = jwtDecode(response.data.token);
+                console.log(decode);
+
+                if (decode.role === "admin") {
+                    alert("Login success");
+                    navigate("/admin/dashboard", { state: response.data.user });
+                } else {
+                    alert("Invalid Admin Credentials");
+                }
+            }
+        } catch (error) {
+            console.log(error.response?.data);
+            alert(error.response?.data?.message || "Login failed");
+        }
+    };
 
     return (
         <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-cyan-100 to-teal-200 p-5">
@@ -33,11 +53,34 @@ function AdminLogin() {
                 <p className="text-center text-gray-500 mb-6">Login to your AquaCare Admin Account</p>
 
                 <form onSubmit={handlesubmit} className="flex flex-col gap-5">
-                    <input type="text" required placeholder="Enter your admin username" name="username" value={logindata.username} onChange={handlechange} className="w-full p-3 border border-gray-300 rounded-lg outline-none focus:ring-2 focus:ring-teal-500" />
 
-                    <input type="password" required placeholder="Enter your password" name="password" value={logindata.password} onChange={handlechange} className="w-full p-3 border border-gray-300 rounded-lg outline-none focus:ring-2 focus:ring-teal-500" />
+                    <input
+                        type="email"
+                        required
+                        placeholder="Enter your email"
+                        name="email"
+                        value={logindata.email}
+                        onChange={handlechange}
+                        className="w-full p-3 border border-gray-300 rounded-lg outline-none focus:ring-2 focus:ring-teal-500"
+                    />
 
-                    <button type="submit" className="w-full bg-teal-600 text-white p-3 rounded-lg font-semibold hover:bg-teal-700 transition duration-300">Login</button>
+                    <input
+                        type="password"
+                        required
+                        placeholder="Enter your password"
+                        name="password"
+                        value={logindata.password}
+                        onChange={handlechange}
+                        className="w-full p-3 border border-gray-300 rounded-lg outline-none focus:ring-2 focus:ring-teal-500"
+                    />
+
+                    <button
+                        type="submit"
+                        className="w-full bg-teal-600 text-white p-3 rounded-lg font-semibold hover:bg-teal-700 transition duration-300"
+                    >
+                        Login
+                    </button>
+
                 </form>
             </div>
         </div>

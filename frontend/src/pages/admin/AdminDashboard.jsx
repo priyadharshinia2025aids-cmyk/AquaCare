@@ -1,6 +1,6 @@
 
 import { useEffect, useState } from "react";
-import API from "../../components/formSchema/api";
+import API from "../../components/formschema/api";
 
 function AdminDashboard() {
     const [userdata, setUserdata] = useState([]);

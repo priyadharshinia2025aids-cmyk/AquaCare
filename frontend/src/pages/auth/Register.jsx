@@ -2,6 +2,7 @@ import { useForm } from "react-hook-form";
 import { useNavigate } from "react-router-dom";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { registerSchema } from "../../components/formschema/registerschema";
+import API from "../../components/formschema/api";
 
 function Register() {
     const navigate = useNavigate();
@@ -14,32 +15,45 @@ function Register() {
         resolver: zodResolver(registerSchema)
     });
 
-    function onSubmit1(data) {
-        console.log("Register Data:", data);
+    const onSubmit1 = async (data) => {
+        try {
+            const response = await API.post(
+                "/api/auth/register",
+                data
+            );
 
-        alert("Registration successful!");
+            if (response.data.success === true) {
+                alert("Register success");
 
-        switch (data.role) {
-            case "customer":
-                navigate("/login/customer", { state: data });
-                break;
+                switch (data.role) {
+                    case "customer":
+                        navigate("/login/customer");
+                        break;
 
-            case "admin":
-                navigate("/login/admin", { state: data });
-                break;
+                    case "admin":
+                        navigate("/login/admin");
+                        break;
 
-            case "manager":
-                navigate("/login/manager", { state: data });
-                break;
+                    case "manager":
+                        navigate("/login/manager");
+                        break;
 
-            case "technician":
-                navigate("/login/technician", { state: data });
-                break;
+                    case "technician":
+                        navigate("/login/technician");
+                        break;
 
-            default:
-                alert("Invalid role selected");
+                    default:
+                        alert("Invalid role selected");
+                }
+            } else {
+                console.log(response.data);
+            }
+
+        } catch (error) {
+            console.log(error.response?.data);
+            alert(error.response?.data?.message || "Registration failed");
         }
-    }
+    };
 
     return (
         <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-cyan-100 to-teal-200 p-5">
