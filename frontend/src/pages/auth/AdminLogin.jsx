@@ -34,7 +34,7 @@ function AdminLogin() {
 
                 if (decode.role === "admin") {
                     alert("Login success");
-                    navigate("/admin/dashboard", { state: response.data.user });
+                    navigate("/dashboard/admin", { state: response.data.user });
                 } else {
                     alert("Invalid Admin Credentials");
                 }
