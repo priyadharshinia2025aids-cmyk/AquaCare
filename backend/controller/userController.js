@@ -1,4 +1,3 @@
-
 const User = require("../models/user");
 
 const getusers = async (req, res) => {
