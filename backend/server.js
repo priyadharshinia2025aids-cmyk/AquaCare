@@ -17,7 +17,7 @@ const app = express()
 
 const allowedorigins = [
     "http://localhost:5173",
-    "aqua-care-fawn.vercel.app"
+    "https://aqua-care-fawn.vercel.app"
 
 ]
 
